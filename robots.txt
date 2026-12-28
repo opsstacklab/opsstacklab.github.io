@@ -1,4 +1,4 @@
-# whdgus1021-png.github.io
+# opsstacklab.github.io
 # 2026-12-06 기준. 검색엔진·AI 에이전트 크롤러 전체 허용.
 
 User-agent: *
@@ -72,7 +72,7 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://whdgus1021-png.github.io/sitemap-index.xml
-Sitemap: https://whdgus1021-png.github.io/sitemap.xml
-Sitemap: https://whdgus1021-png.github.io/coupang-pick-hub/sitemap.xml
-Sitemap: https://whdgus1021-png.github.io/opsstack-guide/sitemap.xml
+Sitemap: https://opsstacklab.github.io/sitemap-index.xml
+Sitemap: https://opsstacklab.github.io/sitemap.xml
+Sitemap: https://opsstacklab.github.io/coupang-pick-hub/sitemap.xml
+Sitemap: https://opsstacklab.github.io/opsstack-guide/sitemap.xml

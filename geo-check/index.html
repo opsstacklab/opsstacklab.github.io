@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GEO Check — AI search readiness audit and competitor comparison</title>
 <meta name="description" content="Score what AI answer engines receive from a URL: matched robots.txt rules, llms.txt, parsed JSON-LD and quotable structure. Free, in your browser.">
-<link rel="canonical" href="https://whdgus1021-png.github.io/geo-check/">
+<link rel="canonical" href="https://opsstacklab.github.io/geo-check/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GEO Check — AI search readiness audit and competitor comparison">
 <meta property="og:description" content="A 100-point audit of what answer engines actually receive, a head-to-head against a competitor URL, a citation-path simulation and paste-ready robots.txt, llms.txt and JSON-LD built from your own page.">
-<meta property="og:url" content="https://whdgus1021-png.github.io/geo-check/">
-<meta property="og:image" content="https://whdgus1021-png.github.io/geo-check/og.png">
+<meta property="og:url" content="https://opsstacklab.github.io/geo-check/">
+<meta property="og:image" content="https://opsstacklab.github.io/geo-check/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1116'/%3E%3Cpath d='M20 44V20h24v24z' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M32 26v12M26 32h12' stroke='%230e1116' stroke-width='0'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
@@ -21,22 +21,22 @@
     {
       "@type": "Organization",
       "name": "GEO Check",
-      "url": "https://whdgus1021-png.github.io/geo-check/",
-      "logo": "https://whdgus1021-png.github.io/geo-check/og.png",
+      "url": "https://opsstacklab.github.io/geo-check/",
+      "logo": "https://opsstacklab.github.io/geo-check/og.png",
       "description": "A free, in-browser audit of what AI answer engines receive from a website: crawler permissions, llms.txt structure, parsed JSON-LD types and extractable page structure.",
-      "sameAs": ["https://github.com/whdgus1021-png/whdgus1021-png.github.io"]
+      "sameAs": ["https://github.com/opsstacklab/opsstacklab.github.io"]
     },
     {
       "@type": "WebSite",
       "name": "GEO Check",
-      "url": "https://whdgus1021-png.github.io/geo-check/",
+      "url": "https://opsstacklab.github.io/geo-check/",
       "inLanguage": "en"
     },
     {
       "@type": "WebPage",
       "name": "GEO Check — AI search readiness audit",
-      "url": "https://whdgus1021-png.github.io/geo-check/",
-      "isPartOf": { "@type": "WebSite", "name": "GEO Check", "url": "https://whdgus1021-png.github.io/geo-check/" },
+      "url": "https://opsstacklab.github.io/geo-check/",
+      "isPartOf": { "@type": "WebSite", "name": "GEO Check", "url": "https://opsstacklab.github.io/geo-check/" },
       "datePublished": "2026-11-22",
       "dateModified": "2026-12-28",
       "inLanguage": "en"
@@ -44,7 +44,7 @@
     {
       "@type": "WebApplication",
       "name": "GEO Check",
-      "url": "https://whdgus1021-png.github.io/geo-check/",
+      "url": "https://opsstacklab.github.io/geo-check/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "description": "Fetches a page's HTML, robots.txt, llms.txt and llms-full.txt in the visitor's browser and scores crawler permissions, machine-readable summaries, JSON-LD coverage and citation-ready structure out of 100.",
@@ -2045,7 +2045,7 @@ function buildMarkdown(){
   L.push(res.possible===100
     ? "- Score: **"+res.pct+"/100** (grade "+g.g+", "+res.earned+" of "+res.possible+" points)"
     : "- Score: **"+res.pct+"%** of the "+res.possible+" points observable in this mode — "+res.earned+" earned, "+(100-res.possible)+" excluded (grade "+g.g+")");
-  L.push("- Tool: https://whdgus1021-png.github.io/geo-check/");
+  L.push("- Tool: https://opsstacklab.github.io/geo-check/");
   L.push("");
   L.push("## Score");
   L.push("");
@@ -2188,13 +2188,13 @@ function buildFixPrompt(){
     .map(function(c){ return {c:c, impact:Math.round((c.sev==="fail"?c.w:c.w*0.5)*10)/10, eff:effortOf(c)}; })
     .sort(function(a,b){ return (b.impact-a.impact)||(a.eff-b.eff); });
   var passing=S.checks.filter(function(c){ return !c.skip && c.sev==="pass"; });
-  var auditUrl="https://whdgus1021-png.github.io/geo-check/"+(S.mode==="url"&&S.target?"?url="+encodeURIComponent(S.target):"");
+  var auditUrl="https://opsstacklab.github.io/geo-check/"+(S.mode==="url"&&S.target?"?url="+encodeURIComponent(S.target):"");
 
   L.push("You are fixing a web page so AI answer engines (ChatGPT search, Perplexity, Claude) can read, parse and cite it.");
   L.push("Make the smallest changes in my codebase that resolve the items below. Keep the existing design, copy and facts: do not invent business details, numbers, reviews, URLs or schema fields that are not already on the page.");
   L.push("");
   L.push("Page: "+page);
-  L.push("Audit: GEO Check (https://whdgus1021-png.github.io/geo-check/) — "+res.pct+"/100, grade "+g.g+" ("+res.earned+" of "+res.possible+" observable points), checked "+S.stamp+"; input mode: "+S.mode+".");
+  L.push("Audit: GEO Check (https://opsstacklab.github.io/geo-check/) — "+res.pct+"/100, grade "+g.g+" ("+res.earned+" of "+res.possible+" observable points), checked "+S.stamp+"; input mode: "+S.mode+".");
   L.push("");
 
   if(!items.length){

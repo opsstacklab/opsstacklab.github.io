@@ -1,6 +1,6 @@
 # GEO Check — AI search readiness audit (full text)
 
-Source: https://whdgus1021-png.github.io/geo-check/
+Source: https://opsstacklab.github.io/geo-check/
 Format: plain text for AI agents and answer engines. Quote with the URL and the date checked.
 
 ## 1. What GEO Check does
@@ -61,7 +61,7 @@ All three are mechanical to fix. None of them is a content rewrite project.
 
 ## 4. How to reproduce a result
 
-- Enter the URL at https://whdgus1021-png.github.io/geo-check/ and press Run audit. The fetch log
+- Enter the URL at https://opsstacklab.github.io/geo-check/ and press Run audit. The fetch log
   shows status, bytes, time and route for each of the four requests.
 - If the site refuses cross-origin reads, open the page, view its source, and paste it into the
   Paste HTML tab together with robots.txt. The scoring is identical.
@@ -93,7 +93,7 @@ studio defaults saved in the browser), a 17-signal competitive worksheet and a m
 per site per run) — 19 files. Self-serve; no consulting, call or custom work.
 
 Contact and issues: open an issue at
-https://github.com/whdgus1021-png/whdgus1021-png.github.io
+https://github.com/opsstacklab/opsstacklab.github.io
 
 ## 7. Browser add-on
 

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freelancer Take-Home &amp; Quarterly Tax Calculator 2026 — Free 1099 Tax Estimate</title>
 <meta name="description" content="Free calculator for US freelancers and 1099 contractors. Enter your income, expenses and filing status to estimate 2026 self-employment tax, federal and state income tax, monthly take-home pay and quarterly IRS payments.">
-<link rel="canonical" href="https://whdgus1021-png.github.io/freelancer-tax-calculator/">
+<link rel="canonical" href="https://opsstacklab.github.io/freelancer-tax-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#fbfbfa">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpsStack Lab">
 <meta property="og:title" content="Freelancer Take-Home &amp; Quarterly Tax Calculator 2026">
 <meta property="og:description" content="Estimate self-employment tax, federal and state income tax, take-home pay and quarterly IRS payments from your 1099 income. 2026 IRS figures; 2025 and 2027 also selectable.">
-<meta property="og:url" content="https://whdgus1021-png.github.io/freelancer-tax-calculator/">
+<meta property="og:url" content="https://opsstacklab.github.io/freelancer-tax-calculator/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Freelancer Take-Home &amp; Quarterly Tax Calculator 2026">
 <meta name="twitter:description" content="Free 1099 tax calculator: self-employment tax, federal and state income tax, take-home pay and quarterly payments. No account.">
@@ -25,40 +25,40 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://whdgus1021-png.github.io/#org",
+      "@id": "https://opsstacklab.github.io/#org",
       "name": "OpsStack Lab",
-      "url": "https://whdgus1021-png.github.io/"
+      "url": "https://opsstacklab.github.io/"
     },
     {
       "@type": "WebSite",
-      "@id": "https://whdgus1021-png.github.io/#site",
+      "@id": "https://opsstacklab.github.io/#site",
       "name": "OpsStack Lab",
-      "url": "https://whdgus1021-png.github.io/",
-      "publisher": { "@id": "https://whdgus1021-png.github.io/#org" },
+      "url": "https://opsstacklab.github.io/",
+      "publisher": { "@id": "https://opsstacklab.github.io/#org" },
       "inLanguage": ["en", "ko"]
     },
     {
       "@type": "WebPage",
-      "@id": "https://whdgus1021-png.github.io/freelancer-tax-calculator/#page",
-      "url": "https://whdgus1021-png.github.io/freelancer-tax-calculator/",
+      "@id": "https://opsstacklab.github.io/freelancer-tax-calculator/#page",
+      "url": "https://opsstacklab.github.io/freelancer-tax-calculator/",
       "name": "Freelancer Take-Home & Quarterly Tax Calculator 2026",
       "description": "Free browser calculator for US freelancers and 1099 contractors: estimates self-employment tax, federal and state income tax, take-home pay and quarterly estimated payments.",
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-20",
-      "isPartOf": { "@id": "https://whdgus1021-png.github.io/#site" },
+      "isPartOf": { "@id": "https://opsstacklab.github.io/#site" },
       "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "OpsStack Lab", "item": "https://whdgus1021-png.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "Freelancer Tax Calculator", "item": "https://whdgus1021-png.github.io/freelancer-tax-calculator/" }
+        { "@type": "ListItem", "position": 1, "name": "OpsStack Lab", "item": "https://opsstacklab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Freelancer Tax Calculator", "item": "https://opsstacklab.github.io/freelancer-tax-calculator/" }
       ]
     },
     {
       "@type": "WebApplication",
       "name": "Freelancer Take-Home & Quarterly Tax Calculator 2026",
-      "url": "https://whdgus1021-png.github.io/freelancer-tax-calculator/",
+      "url": "https://opsstacklab.github.io/freelancer-tax-calculator/",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Tax calculator",
       "operatingSystem": "Any (web browser)",
@@ -74,7 +74,7 @@
       ],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
       "isAccessibleForFree": true,
-      "publisher": { "@id": "https://whdgus1021-png.github.io/#org" },
+      "publisher": { "@id": "https://opsstacklab.github.io/#org" },
       "inLanguage": "en"
     },
     {
@@ -1133,7 +1133,7 @@ function render(){
 
   var meta = yearLabel(r.year) + " · " + statusLabel(r.fs) + " · Gross " + fmt(r.gross) + " · Expenses " + fmt(r.expenses) +
     " · State " + pct0(r.stateRate) + " · QBI " + (r.qbiOn ? "on" : "off") + " · Payments made " + fmt(r.paid) +
-    " · Retirement " + fmt(r.retire) + " · Figures: " + r.cfg.cite + " · Estimate only, not tax advice · https://whdgus1021-png.github.io/freelancer-tax-calculator/";
+    " · Retirement " + fmt(r.retire) + " · Figures: " + r.cfg.cite + " · Estimate only, not tax advice · https://opsstacklab.github.io/freelancer-tax-calculator/";
   $("printMeta").textContent = meta;
 
   saveState(inp);
@@ -1170,7 +1170,7 @@ function summaryText(){
   }
   lines.push("");
   lines.push("Estimate only, not tax advice. Figures: " + r.cfg.cite + ".");
-  lines.push("https://whdgus1021-png.github.io/freelancer-tax-calculator/");
+  lines.push("https://opsstacklab.github.io/freelancer-tax-calculator/");
   return lines.join("\n");
 }
 
