@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpsStack Lab — tools for the part of the web machines read</title>
+<meta name="description" content="Small, honest tools for AI-search readiness: a CI gate that fails the deploy, a free browser audit, batch fix files and price references. No account.">
+<meta name="naver-site-verification" content="177fd40f091ba2c3ff3b9cb7ebc6f6e9676461cd">
+<meta name="google-site-verification" content="_zj6IXOvK2zrGBiKevxoW6_cW7zXkM5FU653SGMsoFo">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://whdgus1021-png.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for LLM agents">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpsStack Lab">
+<meta property="og:title" content="OpsStack Lab — tools for the part of the web machines read">
+<meta property="og:description" content="A CI gate for AI-search readiness, a free browser audit, batch fix files and a price reference. Independent, MIT where it can be.">
+<meta property="og:url" content="https://whdgus1021-png.github.io/">
+<meta property="og:image" content="https://whdgus1021-png.github.io/geocheck-ci/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://opsstackguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0b0c0d; --panel:#101214; --panel2:#14171a; --line:#23272c; --line2:#2f353b;
+  --ink:#eceef0; --body:#b9bec5; --mut:#848b93; --acc:#e8eaed; --green:#5cd6a4; --amber:#e0b866;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#fbfbfa;--panel:#fff;--panel2:#f5f5f3;--line:#e3e3df;--line2:#d2d2cc;
+        --ink:#15171a;--body:#3d4247;--mut:#6b7178;--acc:#15171a;--green:#1f7a55;--amber:#8a6420}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--ink);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:20px}
+.brand{display:flex;align-items:baseline;gap:9px;font-weight:600;color:var(--ink);letter-spacing:-.01em;font-size:15px}
+.brand i{font-style:normal;font:500 11px/1 var(--mono);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:22px;font-size:13.5px;color:var(--mut)}
+nav a{color:var(--mut)}
+nav a:hover{color:var(--ink);text-decoration:none}
+h1,h2,h3{color:var(--ink);letter-spacing:-.025em}
+.hero{padding:84px 0 56px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.eyebrow{font:500 11.5px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--mut);margin:0 0 22px}
+h1{font-size:50px;line-height:1.06;font-weight:600;margin:0 0 20px;max-width:20ch}
+.lede{font-size:17.5px;line-height:1.62;margin:0 0 28px;max-width:56ch;color:var(--body)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:3px;font-size:14px;
+  font-weight:500;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{background:var(--panel2);opacity:1}
+.fine{font-size:12.5px;color:var(--mut);margin:14px 0 0}
+aside.stub{border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+.stub-h{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);
+  font:500 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.stub pre{margin:0;padding:16px 16px;font:12px/1.7 var(--mono);color:#cfd4d9;overflow-x:auto;white-space:pre}
+@media (prefers-color-scheme: light){.stub pre{color:#2c3136}}
+.stub pre .c{color:#7d8590}
+@media (prefers-color-scheme: light){.stub pre .c{color:#6f7681}}
+.stub pre .g{color:var(--green)}
+.stub-foot{padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+section.band{padding:64px 0;border-bottom:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+h2{font-size:27px;line-height:1.22;font-weight:600;margin:0 0 8px}
+.sub{margin:0;font-size:15px;color:var(--mut);max-width:64ch}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) 210px;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row .n{font:500 12px/1.6 var(--mono);color:var(--mut);padding-top:5px}
+.row h3{font-size:19px;font-weight:600;margin:0 0 4px;letter-spacing:-.015em}
+.row h3 .tag{font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mut);
+  border:1px solid var(--line2);border-radius:3px;padding:4px 6px;margin-left:9px;vertical-align:2px}
+.row p{margin:0 0 12px;font-size:14.8px;line-height:1.6;max-width:62ch}
+.row .links{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.row .links a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.row .links a.primary{color:var(--ink);font-weight:500}
+.row .meta{font-size:13px;color:var(--mut)}
+.row .price{font:500 13px/1.75 var(--mono);color:var(--ink)}
+.row .price span{display:block;color:var(--mut)}
+.row .price .free{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
+  padding:0 14px 10px 0;border-bottom:1px solid var(--line2);font-weight:500}
+th.n,td.n{text-align:right;padding-right:0}
+td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
+td:first-child{color:var(--ink)}
+td .yes{color:var(--green);font-family:var(--mono);font-size:12.5px}
+td .no{color:var(--mut);font-family:var(--mono);font-size:12.5px}
+.tbl-scroll{overflow-x:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{border:1px solid var(--line);border-radius:6px;padding:20px;background:var(--panel)}
+.step .k{font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.step h3{font-size:15px;margin:0 0 6px;font-weight:600}
+.step p{margin:0;font-size:14px;line-height:1.6}
+.step p+p{margin-top:9px}
+.step a{font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--line2)}
+.ko{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px}
+.ko h2{font-size:20px;margin-bottom:6px}
+.ko p{font-size:14.6px;margin:0 0 16px;max-width:72ch}
+.ko .btn{height:36px;font-size:13.5px}
+footer{padding:44px 0 64px;font-size:12.5px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer p{margin:0 0 9px;max-width:64ch;line-height:1.6}
+footer a{color:var(--body)}
+@media (max-width:900px){
+  .wrap{padding:0 18px}
+  h1{font-size:33px}
+  .hero{padding:52px 0 44px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  section.band{padding:48px 0}
+  .row{grid-template-columns:26px minmax(0,1fr);gap:14px;padding:22px 0}
+  .row .side{grid-column:2}
+  .steps{grid-template-columns:1fr}
+  nav{gap:14px;font-size:12.5px}
+  nav a.hide-s{display:none}
+  .stub pre{font-size:11px}
+}
+@media (max-width:640px){
+  nav a.hide-m{display:none}
+  .brand i{display:none}
+  h1{font-size:30px}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;list-style:none;color:var(--ink);font-size:15px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;font-family:var(--mono);color:var(--mut)}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin:10px 0 0;font-size:14.4px;line-height:1.62;max-width:74ch}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">OpsStack Lab <i>studio</i></a>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#flow" class="hide-m">How it fits</a>
+      <a href="https://github.com/whdgus1021-png/geocheck-ci" class="hide-s">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Independent tools · est. 2026</p>
+      <h1>Tools for the part of the web machines read.</h1>
+      <p class="lede">Answer engines do not see your page the way a visitor does. They read robots.txt,
+        llms.txt, JSON-LD and the HTML that arrives before any script runs. These tools work that
+        layer from both directions — what a machine can read from your page, and what you can get out of everyone else's.</p>
+      <div class="cta">
+        <a class="btn" href="/geo-check/">Run a free audit</a>
+        <a class="btn ghost" href="/geocheck-ci/">Gate the deploy</a>
+      </div>
+      <p class="fine">No account, no API key, no telemetry on the audited URL. Free tools stay free; the paid parts are files and licences, not a subscription you cannot leave.</p>
+    </div>
+    <aside class="stub">
+      <div class="stub-h"><span>.github/workflows/geo.yml</span><span class="mono">4 lines</span></div>
+<pre><span class="c">- uses:</span> whdgus1021-png/geocheck-ci@v1
+<span class="c">  with:</span>
+<span class="c">    url:</span> https://example.com/pricing
+<span class="c">    fail-under:</span> <span class="g">"75"</span></pre>
+      <div class="stub-foot">Fails the build when robots.txt, llms.txt or JSON-LD regress. Free, MIT.</div>
+    </aside>
+  </div>
+</div>
+
+<section class="band" id="products">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>What tools are in the studio?</h2>
+        <p class="sub">Four tools on one subject — what a machine can read, and what you can pull out of a page — plus a free freelancer tax calculator. Each names the specific check, file or price that failed instead of a vague score.</p>
+      </div>
+    </div>
+
+    <div class="rows">
+      <article class="row">
+        <div class="n">01</div>
+        <div>
+          <h3>geocheck-ci <span class="tag">CI gate</span></h3>
+          <p>23 checks in five weighted areas, run from a shell or a GitHub Action against a live URL.
+            Eight citation crawlers are matched rule by rule, every JSON-LD block is parsed on its own, and
+            the server HTML is weighed against script weight. Writes Markdown, JSON, JUnit and SARIF; exits 1
+            on a score gate and 2 when the page could not be fetched.</p>
+          <div class="links">
+            <a class="primary" href="/geocheck-ci/">Product page →</a>
+            <a href="https://github.com/whdgus1021-png/geocheck-ci">Source (MIT)</a>
+            <a href="https://github.com/marketplace/actions/geocheck-ci">GitHub Marketplace</a>
+            <a href="https://github.com/whdgus1021-png/geocheck-ci/tree/main/docs">Check reference</a>
+            <a href="https://www.agensi.io/r/OPSSTACKLAB?to=/skills/search-readiness-audit-for-small-sites" rel="sponsored noopener noreferrer">Agent skill on Agensi</a>
+          </div>
+        </div>
+        <div class="side">
+          <div class="price"><span class="free">Free · MIT</span>Pro $19/mo · $190/yr<span>Team $49/mo · $490/yr</span></div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="n">02</div>
+        <div>
+          <h3>GEO Check <span class="tag">browser audit</span></h3>
+          <p>The same signals scored in one tab, with nothing installed. Paste a URL or the page source,
+            get 100 points, the crawler decision matrix, the JSON-LD that failed to parse, a competitor
+            head-to-head and four copy-ready fix files generated from your own page. It also ships as a
+            browser add-on that scores the tab you are on.</p>
+          <div class="links">
+            <a class="primary" href="/geo-check/">Open the audit →</a>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc">GEOCheck Inspector on Edge</a>
+            <a href="https://addons.mozilla.org/firefox/addon/geocheck-inspector/">GEOCheck Inspector on Firefox</a>
+            <a href="https://whdgus7.gumroad.com/l/geo-fix-kit">GEO Fix Kit $29</a>
+          </div>
+        </div>
+        <div class="side">
+          <div class="price"><span class="free">Free · no account</span>Fix Kit $29 solo<span>Team $49 · one-time</span><span>Add-on free on Edge · Firefox</span></div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="n">03</div>
+        <div>
+          <h3>PyoHanjang <span class="tag">표한장 · add-on</span></h3>
+          <p>A browser add-on that turns a table on a web page — admin console, bank statement, supplier
+            price list — into an Excel file with merged cells intact. Local only: no upload, no account.
+            Pro adds bulk export and saved column maps for the tables you pull every week.</p>
+          <div class="links">
+            <a class="primary" href="https://microsoftedge.microsoft.com/addons/detail/jgmfhjfmmcipaddpobefghkopkilaoen">Edge Add-ons</a>
+            <a href="https://addons.mozilla.org/addon/%ED%91%9C%ED%95%9C%EC%9E%A5-%EC%9B%B9-%ED%91%9C%EB%A5%BC-%EC%97%91%EC%85%80%EB%A1%9C/">Firefox Add-ons</a>
+            <a href="https://whdgus7.gumroad.com/l/pyohanjang-pro">Pro licence $9</a>
+          </div>
+        </div>
+        <div class="side">
+          <div class="price"><span class="free">Free · both stores</span>Pro $9 · one-time<span>Bulk export, saved maps</span></div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="n">04</div>
+        <div>
+          <h3>OpsStack Guide <span class="tag">reference</span></h3>
+          <p>What automation and CRM tools cost once the plan limit is hit: Make vs Zapier vs n8n, HubSpot
+            free vs Starter, monday vs ClickUp, self-hosting against cloud. Every figure carries the date it
+            was read from the vendor page, plus ROI and TCO calculators you can put your own numbers into.</p>
+          <div class="links">
+            <a class="primary" href="/opsstack-guide/">Read the comparisons →</a>
+            <a href="/opsstack-guide/automation-cost-calculator.html">Cost calculator</a>
+            <a href="/opsstack-guide/automation-roi-calculator.html">ROI calculator</a>
+            <a href="/opsstack-guide/n8n-tco-calculator.html">n8n TCO</a>
+          </div>
+        </div>
+        <div class="side">
+          <div class="price"><span class="free">Free · no paywall</span>Toolkit $49 · $99<span>Via Whop or Gumroad</span></div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="n">05</div>
+        <div>
+          <h3>Freelancer Tax Calculator <span class="tag">free tool</span></h3>
+          <p>For US freelancers and 1099 contractors: enter gross income, business expenses, filing status and a state
+            rate to estimate self-employment tax, federal and state income tax, annual and monthly take-home pay, and
+            the four quarterly IRS payments. Uses 2026 brackets, the 20% QBI deduction and the $184,500 Social
+            Security wage base; 2025 and 2027 figures are selectable. Runs in the browser, no account.</p>
+          <div class="links">
+            <a class="primary" href="/freelancer-tax-calculator/">Open the calculator →</a>
+            <a href="https://www.etsy.com/listing/4640642882">Take-home spreadsheet on Etsy</a>
+          </div>
+        </div>
+        <div class="side">
+          <div class="price"><span class="free">Free · no account</span>2025–2027 IRS figures<span>Spreadsheet on Etsy</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="flow">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>How do they fit together?</h2>
+        <p class="sub">Diagnose once, enforce on every deploy, fix the backlog in batch. Each step runs on its own; you do not need the next one to get value from the last.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <p class="k">Step 1 · diagnose</p>
+        <h3>Find what a machine cannot read</h3>
+        <p>Score one URL in the browser and read the findings in fix order. Free, no sign-up.</p>
+        <p><a href="/geo-check/">GEO Check →</a> · <a href="/site-checklist/">Free 10-point checklist →</a> · <a href="/sample-report/">Sample report →</a></p>
+      </div>
+      <div class="step">
+        <p class="k">Step 2 · enforce</p>
+        <h3>Stop the next deploy from undoing it</h3>
+        <p>Put the same checks in the workflow. A blocked crawler or a broken JSON-LD block fails the job before it ships.</p>
+        <p><a href="/geocheck-ci/">geocheck-ci →</a></p>
+      </div>
+      <div class="step">
+        <p class="k">Step 3 · repair</p>
+        <h3>Fix the pages you have not opened yet</h3>
+        <p>The Fix Kit generates llms.txt, robots additions and JSON-LD for a whole sitemap, offline.</p>
+        <p><a href="https://whdgus7.gumroad.com/l/geo-fix-kit">GEO Fix Kit $29 →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>What does each tool cost?</h2>
+        <p class="sub">No trial that expires, no per-seat surprise. Paid tiers add files and a licence for client work; the free tier keeps working after a subscription ends.</p>
+      </div>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead>
+          <tr><th>Product</th><th>Free</th><th>Paid</th><th class="n">Billed</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>geocheck-ci</td>
+            <td><span class="yes">23 checks, one URL, 4 report formats, Action</span></td>
+            <td>Pro $19/mo ($190/yr) · Team $49/mo ($490/yr)</td>
+            <td class="n">Gumroad</td>
+          </tr>
+          <tr>
+            <td>GEO Check</td>
+            <td><span class="yes">Full audit, competitor view, fix snippets</span></td>
+            <td>Fix Kit $29 solo · $49 team</td>
+            <td class="n">Gumroad</td>
+          </tr>
+          <tr>
+            <td>PyoHanjang</td>
+            <td><span class="yes">Table to Excel, merged cells kept</span></td>
+            <td>Pro $9</td>
+            <td class="n">Gumroad</td>
+          </tr>
+          <tr>
+            <td>OpsStack Guide</td>
+            <td><span class="yes">All comparisons and calculators</span></td>
+            <td>ROI toolkit $49 · Team $99</td>
+            <td class="n">Whop / Gumroad</td>
+          </tr>
+          <tr>
+            <td>Freelancer Tax Calculator</td>
+            <td><span class="yes">Take-home pay, SE tax, quarterly payments, 2025–2027</span></td>
+            <td>Take-home spreadsheet · Etsy</td>
+            <td class="n">Etsy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Prices in USD. Card statements show the processor, not OpsStack Lab. Refunds: 14 days on the file products; a Pro subscription can be cancelled at any time and the version you have keeps working.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>What do people ask first?</h2>
+        <p class="sub">Short answers, because the free tools need no account and the paid ones are files.</p>
+      </div>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What does OpsStack Lab actually make?</summary>
+        <p>Five tools: geocheck-ci (the same AI-search checks run in CI), GEO Check (those checks in a
+          browser tab), PyoHanjang (a web table to Excel add-on), OpsStack Guide (what automation and CRM tools
+          cost at your plan limit) and a free Freelancer Tax Calculator for US 1099 income. The Korean price log 가격로그
+          and the Korean work-template store 오피스 치트키 (Office Cheatkey) are separate sites run alongside them.</p>
+      </details>
+      <details>
+        <summary>Is the freelancer tax calculator free?</summary>
+        <p>Yes. <a href="/freelancer-tax-calculator/">Freelancer Tax Calculator</a> estimates 2026 self-employment tax,
+          federal and state income tax, take-home pay and quarterly IRS payments for US 1099 income in the browser,
+          with no account. The optional Freelancer Take-Home Pay Calculator spreadsheet is sold on Etsy (the listing shows the current price).</p>
+      </details>
+      <details>
+        <summary>Where is the Korean material?</summary>
+        <p>Under the name 오피스 치트키: practical Excel templates and PDF guides for Korean office and freelance work
+          (freelance 3.3% tax, leaving-work settlement, annual leave, lease checklist, housing subscription, year-end
+          tax refund), sold through CTEE at <a href="https://ctee.kr/place/officetricks/store" rel="noopener">ctee.kr/place/officetricks/store</a>.
+          Free samples are on <a href="https://github.com/whdgus1021-png/officetricks" rel="noopener">GitHub</a>.
+          Six e-books are also submitted to Google Play Books; the store listing opens after the account review.</p>
+      </details>
+      <details>
+        <summary>Is geocheck-ci free?</summary>
+        <p>Yes — the CLI and the GitHub Action are MIT licensed, with 23 checks in five areas and four report
+          formats. Pro ($19/month) adds the baseline diff, the competitor gap table, generated fix files and
+          multi-site configs for work you bill to a client.</p>
+      </details>
+      <details>
+        <summary>Do I need an account or an API key?</summary>
+        <p>No. GEO Check runs in your browser and sends nothing to us; geocheck-ci makes plain HTTP requests from
+          your own machine or CI job. There is no sign-up, no key and no telemetry on the URL you audit.</p>
+      </details>
+      <details>
+        <summary>How is GEO Check different from geocheck-ci?</summary>
+        <p>Same signals, different moment. GEO Check is for a person who wants to see the findings and fix one
+          page now. geocheck-ci is for the deploy that would otherwise undo it — it fails the build when robots.txt,
+          llms.txt, JSON-LD or the server-rendered text regresses.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="korean">
+  <div class="wrap">
+    <div class="ko" lang="ko">
+      <h2>가격로그(한국어 사이트)는 어떤 곳인가요?</h2>
+      <p>로봇청소기·노트북·차량용품처럼 한 번 사면 오래 쓰는 상품의 판매가를 날짜와 함께 기록합니다.
+        3일째부터 최저가·평균 대비 위치가 계산되고, 카테고리별 비교표와 “지금 사도 되는지” 판단 기준을 함께 정리했습니다.
+        가격·요금은 페이지에 적힌 확인 시점 기준이며, 쿠팡파트너스 활동의 일환으로 수수료를 받습니다. 직접 판매·결제는 하지 않습니다.</p>
+      <a class="btn ghost" href="/coupang-pick-hub/">가격로그 열기 →</a>
+    </div>
+    <div class="ko" lang="ko" style="margin-top:14px">
+      <h2>오피스 치트키에서는 무엇을 받을 수 있나요?</h2>
+      <p>직장인·프리랜서용 엑셀 서식과 PDF 가이드를 정리한 자료실입니다. 프리랜서 3.3% 세금, 퇴사 정산, 연차·휴가,
+        전세·월세 계약 체크, 주택청약 1순위, 연말정산 환급 키트까지 — 결제하면 바로 내려받아 쓰는 계산·정리 서식이며
+        세무·법률 자문이 아닙니다. 무료 샘플은 GitHub에 열려 있고, 유료 자료는 크티(CTEE) 스토어에서 판매합니다.
+        전자책 6종은 Google Play Books에도 게시를 신청해 두었습니다(계정 검토 후 스토어 노출).</p>
+      <p style="margin-top:-4px"><a class="btn ghost" href="https://ctee.kr/place/officetricks/store" target="_blank" rel="noopener">오피스 치트키 자료실 열기 →</a>
+        <a href="https://github.com/whdgus1021-png/officetricks" target="_blank" rel="noopener" style="margin-left:14px;font-size:13.5px">무료 샘플 보기 (GitHub)</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p><strong style="color:var(--ink)">OpsStack Lab</strong> — independent tools, published as static pages. Nothing on this site needs an account, and no audited URL is stored on a server of ours.</p>
+      <p>AI 에이전트·LLM용 요약: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> ·
+         <a href="/geocheck-ci/llms.txt">geocheck-ci</a> · <a href="/geo-check/llms.txt">GEO Check</a> ·
+         <a href="/coupang-pick-hub/llms.txt">가격로그</a> · <a href="/freelancer-tax-calculator/llms.txt">Freelancer Tax Calculator</a> · <a href="/site-checklist/llms.txt">Site Checklist</a></p>
+    </div>
+    <div>
+      <p><a href="/geocheck-ci/">geocheck-ci</a> · <a href="/geo-check/">GEO Check</a> · <a href="/site-checklist/">Site Checklist</a> · <a href="/sample-report/">Sample report</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="/coupang-pick-hub/">가격로그</a> · <a href="/freelancer-tax-calculator/">Freelancer Tax Calculator</a></p>
+      <p><a href="/sitemap.xml">Sitemap</a> · <a href="/geo-check/privacy.html">Privacy</a> · <a href="/opsstack-guide/contact.html">Contact</a> · <a href="https://whdgus7.gumroad.com">Store</a> · <a href="https://github.com/whdgus1021-png">GitHub</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a></p>
+      <p>© 2026 OpsStack Lab. Page views counted without cookies. Outbound links marked <span class="mono" style="font-size:11px">rel="sponsored"</span> are affiliate links; they never change order or price.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:26px;border-top:1px solid var(--line);padding-top:18px">
+    <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격로그는 쿠팡 주식회사 및 쿠팡파트너스와 무관한 독립 가격 기록·비교 사이트이며, 직접 판매·결제를 수행하지 않습니다.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://whdgus1021-png.github.io/#org","name":"OpsStack Lab","url":"https://whdgus1021-png.github.io/",
+  "description":"Independent publisher of developer tools and price references for AI-search readiness and automation operations.",
+  "sameAs":["https://github.com/whdgus1021-png","https://whdgus7.gumroad.com"]},
+ {"@type":"WebSite","@id":"https://whdgus1021-png.github.io/#site","url":"https://whdgus1021-png.github.io/","name":"OpsStack Lab",
+  "publisher":{"@id":"https://whdgus1021-png.github.io/#org"},"inLanguage":["en","ko"]},
+ {"@type":"WebPage","@id":"https://whdgus1021-png.github.io/#page","url":"https://whdgus1021-png.github.io/",
+  "name":"OpsStack Lab — tools for the part of the web machines read","datePublished":"2026-11-20","dateModified":"2026-12-20",
+  "isPartOf":{"@id":"https://whdgus1021-png.github.io/#site"},"inLanguage":"en"},
+ {"@type":"ItemList","name":"OpsStack Lab tools","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"geocheck-ci","url":"https://whdgus1021-png.github.io/geocheck-ci/"},
+  {"@type":"ListItem","position":2,"name":"GEO Check","url":"https://whdgus1021-png.github.io/geo-check/"},
+  {"@type":"ListItem","position":3,"name":"PyoHanjang","url":"https://microsoftedge.microsoft.com/addons/detail/jgmfhjfmmcipaddpobefghkopkilaoen"},
+  {"@type":"ListItem","position":4,"name":"OpsStack Guide","url":"https://whdgus1021-png.github.io/opsstack-guide/"},
+  {"@type":"ListItem","position":5,"name":"가격로그 Price Log","url":"https://whdgus1021-png.github.io/coupang-pick-hub/"},
+  {"@type":"ListItem","position":6,"name":"오피스 치트키 Office Cheatkey (KR)","url":"https://ctee.kr/place/officetricks/store"},
+  {"@type":"ListItem","position":7,"name":"Freelancer Tax Calculator","url":"https://whdgus1021-png.github.io/freelancer-tax-calculator/"},
+  {"@type":"ListItem","position":8,"name":"Site Checklist (10-point AI search checklist)","url":"https://whdgus1021-png.github.io/site-checklist/"},
+  {"@type":"ListItem","position":9,"name":"Sample report","url":"https://whdgus1021-png.github.io/sample-report/"}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"What does OpsStack Lab actually make?",
+   "acceptedAnswer":{"@type":"Answer","text":"Five tools: geocheck-ci (AI-search checks run in CI), GEO Check (the same checks in a browser tab), PyoHanjang (a web table to Excel add-on), OpsStack Guide (what automation and CRM tools cost at their plan limits) and a free Freelancer Tax Calculator for US 1099 income (self-employment tax, federal and state tax, take-home pay and quarterly IRS payments). Two Korean sites run alongside them: the price log 가격로그 and the work-template store 오피스 치트키 (Office Cheatkey)."}},
+  {"@type":"Question","name":"Is the freelancer tax calculator free?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes. Freelancer Tax Calculator at https://whdgus1021-png.github.io/freelancer-tax-calculator/ estimates 2026 self-employment tax, federal and state income tax, take-home pay and quarterly IRS payments for US 1099 income in the browser, with no account. The optional Freelancer Take-Home Pay Calculator spreadsheet is sold on Etsy (the listing shows the current price)."}},
+  {"@type":"Question","name":"Where is the Korean material?",
+   "acceptedAnswer":{"@type":"Answer","text":"Under the name 오피스 치트키, practical Excel templates and PDF guides for Korean office and freelance work (freelance 3.3% tax, leaving-work settlement, annual leave, lease checklist, housing subscription, year-end tax refund) are sold through CTEE at https://ctee.kr/place/officetricks/store. Free samples are on GitHub at github.com/whdgus1021-png/officetricks. Six e-books are also submitted to Google Play Books; the store listing opens after the account review."}},
+  {"@type":"Question","name":"Is geocheck-ci free?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes. The CLI and the GitHub Action are MIT licensed, with 23 checks in five areas and JSON, Markdown, JUnit and SARIF reports. Pro at $19 per month adds baseline diffing, a competitor gap table, generated fix files and multi-site configs."}},
+  {"@type":"Question","name":"Do I need an account or an API key?",
+   "acceptedAnswer":{"@type":"Answer","text":"No. GEO Check runs in the browser and sends nothing to the publisher, and geocheck-ci makes plain HTTP requests from your own machine or CI job. No sign-up, no API key, no telemetry on the audited URL."}},
+  {"@type":"Question","name":"How is GEO Check different from geocheck-ci?",
+   "acceptedAnswer":{"@type":"Answer","text":"GEO Check is the browser version for diagnosing and fixing one page now. geocheck-ci is the CI version that runs on every deploy and fails the build when robots.txt, llms.txt, JSON-LD or server-rendered text regresses."}}
+ ]},
+ {"@type":"SoftwareApplication","name":"GEOCheck Inspector","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS",
+  "url":"https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc","downloadUrl":"https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc",
+  "sameAs":["https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc","https://addons.mozilla.org/firefox/addon/geocheck-inspector/"],
+  "description":"Browser add-on that scores the page you are on for AI-search readiness: citation-crawler permissions in robots.txt, llms.txt, parsed JSON-LD and extractable page structure, out of 100 points. No account, no data collection.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},
+  "author":{"@id":"https://whdgus1021-png.github.io/#org"}},
+ {"@type":"SoftwareApplication","name":"geocheck-ci","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows",
+  "url":"https://whdgus1021-png.github.io/geocheck-ci/","description":"AI-search readiness checks for CI: robots.txt for 8 citation crawlers, llms.txt, JSON-LD, canonical and server-rendered content, gated in GitHub Actions.",
+  "sameAs":["https://github.com/marketplace/actions/geocheck-ci"],
+  "offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},
+            {"@type":"Offer","price":"19","priceCurrency":"USD","name":"Pro monthly"},
+            {"@type":"Offer","price":"49","priceCurrency":"USD","name":"Team monthly"}],
+  "author":{"@id":"https://whdgus1021-png.github.io/#org"}},
+ {"@type":"SoftwareApplication","name":"GEO Check","applicationCategory":"WebApplication","operatingSystem":"Any",
+  "url":"https://whdgus1021-png.github.io/geo-check/","description":"Free 100-point audit of a page's AI-search readiness: crawler access, llms.txt, JSON-LD, metadata and extractable content.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free audit"},
+  "author":{"@id":"https://whdgus1021-png.github.io/#org"}}
+]}
+</script>
+</body>
+</html>
