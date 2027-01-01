@@ -46,7 +46,7 @@
       "name": "내 사이트가 AI 검색에 잡히는지 10개 항목으로 점검 — AI Search Checklist",
       "description": "브라우저와 페이지 소스만으로 직접 확인하는 AI 검색 대응 10개 항목 체크리스트. robots.txt, 크롤러 차단, XML 사이트맵, 구조화 데이터(JSON-LD), 제목 구조, 첫 문단 답변, 읽히는 가격, 저자·사업자 정보, llms.txt, 최신성.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "isPartOf": { "@id": "https://opsstacklab.github.io/#site" },
       "inLanguage": ["ko", "en"]
     },
@@ -255,6 +255,17 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--soft2);border:1px
 .next-links a b{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
 .next-links .nl-d{display:block;font-size:12px;color:var(--mut);line-height:1.55}
 @media(max-width:640px){.next-links .nl-grid{grid-template-columns:1fr}}
+
+/* optional paid diagnostic box */
+.diag-box{margin:14px 0 0;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:20px 24px 18px}
+.diag-box .diag-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mut);margin:0 0 9px;line-height:1.4}
+.diag-box h2{font-size:19px;font-weight:650;margin:0 0 8px;letter-spacing:-.018em;line-height:1.32}
+.diag-box p{font-size:13.5px;color:var(--ink2);margin:0 0 14px;max-width:68ch;line-height:1.66}
+.diag-box p b{color:var(--ink);font-weight:600}
+.diag-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.diag-box p.diag-terms{font-size:12.5px;color:var(--mut);margin:12px 0 0;max-width:74ch;line-height:1.6}
+.diag-box p.diag-terms b{color:var(--ink2);font-weight:600}
+@media(max-width:560px){.diag-box{padding:18px 16px 16px}.diag-actions .btn{white-space:normal}}
 
 /* preview + deeper link */
 .preview-sec{border-top:1px solid var(--line);padding:34px 0 40px}
@@ -557,6 +568,22 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
         </div>
       </div>
     </div>
+
+    <div class="diag-box" id="diag" aria-labelledby="diag-title">
+      <p class="diag-k">Optional · Paid diagnostic report</p>
+      <h2 id="diag-title"><span class="lang-ko">직접 점검이 번거롭다면? 검색 가시성 진단 리포트</span><span class="lang-en">Rather have the 10 checks run for you?</span></h2>
+      <p class="lang-ko">같은 10개 항목을 공개 페이지에서 직접 점검해 <b>10항목 판정표</b>(통과·부분·보완)와 <b>수정 우선순위 3개</b>를 A4 6~8쪽 PDF로 정리합니다. 우선순위에는 붙여넣을 수정 문구 예시가 들어갑니다.</p>
+      <p class="lang-en">The same 10 checks, run by hand on your public page: a pass, partial or fix verdict for each item and the three fixes that matter most, written up as a 6–8 page A4 PDF. The report is in Korean; the free sample shows the format it follows.</p>
+      <div class="diag-actions">
+        <a class="btn" href="/sample-report/#rubric" data-goatcounter-click="site-checklist-to-rubric"><span class="lang-ko">무료 샘플 리포트 먼저 보기</span><span class="lang-en">See the free sample first →</span></a>
+        <a class="btn solid lang-ko" href="https://ctee.kr/item/store/145234" target="_blank" rel="noopener" data-goatcounter-click="site-checklist-to-diag-ctee">크티에서 9,900원 →</a>
+        <a class="btn solid lang-ko" href="https://kmong.com/gig/1012842" target="_blank" rel="noopener" data-goatcounter-click="site-checklist-to-diag-kmong">크몽에서 9,000원 →</a>
+      </div>
+      <p class="diag-terms">
+        <span class="lang-ko">신년 출시가 <b>2027.01.14까지</b> · 크티 <b>9,900원</b> / 크몽 <b>9,000원</b>, 기간 종료 후 정상가 <b>199,000원</b> 복귀 · 이메일 문의·판정표 요청은 <b>24시간 이내</b> 회신 · 작업 착수 전 전액 환불(크몽 A/S 보증 14일) · 결제 후 영업일 3일 안에 PDF로 보냅니다(플랫폼 표기 최대 7일).</span>
+        <span class="lang-en">Launch price through Jan 14, 2027 — ₩9,900 on Ctee or ₩9,000 on Kmong; ₩199,000 after. Email questions and rubric requests get a reply within 24 hours. Full refund before work starts; 14-day A/S warranty on Kmong. Report and checkout are in Korean.</span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -615,7 +642,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12px;color
   <div class="wrap fin">
     <span class="lang-ko">AI 검색 체크리스트 · 정적 페이지 · 계정 없음. 체크 상태는 이 브라우저의 localStorage(키 opsstack-ai-checklist-v1)에만 저장되며 서버로 전송되지 않습니다. 페이지 조회수는 쿠키 없는 GoatCounter로만 집계합니다.</span>
     <span class="lang-en">AI Search Checklist · static page · no account. Check state is stored only in this browser's localStorage (key opsstack-ai-checklist-v1) and never sent. Page views are counted cookie-free by GoatCounter.</span>
-    <span class="lang-ko">최종 수정: 2026년 12월 31일</span><span class="lang-en">Last updated: December 31, 2026</span>
+    <span class="lang-ko">최종 수정: 2027년 1월 1일</span><span class="lang-en">Last updated: January 1, 2027</span>
     <span><a href="/">OpsStack Lab</a> · <a href="/geo-check/">GEO Check</a> · <a href="/geocheck-ci/">geocheck-ci</a> · <a href="/freelancer-tax-calculator/">Freelancer Tax Calculator</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="/sample-report/">샘플 리포트</a> · <a href="/site-checklist/llms.txt">llms.txt</a> · <a href="/opsstack-guide/contact.html">문의 · Contact</a></span>
   </div>
 </footer>

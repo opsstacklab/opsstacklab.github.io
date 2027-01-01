@@ -103,6 +103,16 @@ td .no{color:var(--mut);font-family:var(--mono);font-size:12.5px}
 .step p{margin:0;font-size:14px;line-height:1.6}
 .step p+p{margin-top:9px}
 .step a{font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--line2)}
+section.band.funnel{padding:46px 0}
+.funnel .shead{margin-bottom:24px}
+.funnel h2{font-size:24px}
+.step p b{color:var(--ink);font-weight:600}
+.step .go-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.step a.go{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:3px;font-size:13px;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-bottom:1px solid var(--ink)}
+.step a.go:hover{opacity:.88;text-decoration:none}
+.step a.go.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.step a.go.ghost:hover{background:var(--panel2);opacity:1}
+@media (max-width:900px){section.band.funnel{padding:36px 0}}
 .ko{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px}
 .ko h2{font-size:20px;margin-bottom:6px}
 .ko p{font-size:14.6px;margin:0 0 16px;max-width:72ch}
@@ -177,6 +187,37 @@ footer a{color:var(--body)}
     </aside>
   </div>
 </div>
+
+<section class="band funnel" id="start" aria-labelledby="funnel-title">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2 id="funnel-title">Start free. Take the written report when you need one.</h2>
+        <p class="sub" lang="ko">무료 100점 점검 → 샘플 리포트 · 24시간 이내 회신 → 신년 첫 출시 진단. 세 단계는 각각 따로 써도 됩니다.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <p class="k">01 · Free · 100-point audit</p>
+        <h3>무료 100점 점검 — GEO Check</h3>
+        <p lang="ko">URL 하나를 넣으면 크롤러 접근·llms.txt·구조화 데이터·본문 구조를 100점 만점으로 진단합니다. 계정도 API 키도 없습니다.</p>
+        <p><a href="/geo-check/" data-goatcounter-click="home-to-geocheck">Open GEO Check →</a></p>
+      </div>
+      <div class="step">
+        <p class="k">02 · Free · Sample report</p>
+        <h3>샘플 리포트 · 24시간 이내 회신</h3>
+        <p lang="ko">같은 10개 항목을 실제 공개 홈페이지에 적용한 예시입니다. 10개 항목 판정표(A4 1장 PDF)를 이메일로 요청하면 24시간 이내에 회신합니다.</p>
+        <p><a href="/sample-report/#rubric" data-goatcounter-click="home-to-rubric">Sample report &amp; rubric request →</a></p>
+      </div>
+      <div class="step">
+        <p class="k">03 · Paid · Korean report</p>
+        <h3>신년 첫 출시 진단 — 검색 가시성 진단 리포트</h3>
+        <p lang="ko">10개 항목 판정표와 수정 우선순위 3개를 A4 6~8쪽 PDF로 정리합니다. <b>2027.01.14까지 크티 9,900원 · 크몽 9,000원</b>, 기간 종료 후 정상가 199,000원. 결제 후 영업일 3일 안에 PDF로 보냅니다.</p>
+        <p class="go-row"><a class="go" href="https://ctee.kr/item/store/145234" target="_blank" rel="noopener" data-goatcounter-click="home-to-diag-ctee">크티 9,900원 →</a><a class="go ghost" href="https://kmong.com/gig/1012842" target="_blank" rel="noopener" data-goatcounter-click="home-to-diag-kmong">크몽 9,000원 →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="products">
   <div class="wrap">
@@ -469,7 +510,7 @@ footer a{color:var(--body)}
  {"@type":"WebSite","@id":"https://opsstacklab.github.io/#site","url":"https://opsstacklab.github.io/","name":"OpsStack Lab",
   "publisher":{"@id":"https://opsstacklab.github.io/#org"},"inLanguage":["en","ko"]},
  {"@type":"WebPage","@id":"https://opsstacklab.github.io/#page","url":"https://opsstacklab.github.io/",
-  "name":"OpsStack Lab — tools for the part of the web machines read","datePublished":"2026-11-20","dateModified":"2026-12-20",
+  "name":"OpsStack Lab — tools for the part of the web machines read","datePublished":"2026-11-20","dateModified":"2027-01-01",
   "isPartOf":{"@id":"https://opsstacklab.github.io/#site"},"inLanguage":"en"},
  {"@type":"ItemList","name":"OpsStack Lab tools","itemListElement":[
   {"@type":"ListItem","position":1,"name":"geocheck-ci","url":"https://opsstacklab.github.io/geocheck-ci/"},
