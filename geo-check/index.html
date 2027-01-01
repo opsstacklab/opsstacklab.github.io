@@ -38,7 +38,7 @@
       "url": "https://opsstacklab.github.io/geo-check/",
       "isPartOf": { "@type": "WebSite", "name": "GEO Check", "url": "https://opsstacklab.github.io/geo-check/" },
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-28",
+      "dateModified": "2027-01-01",
       "inLanguage": "en"
     },
     {
@@ -357,7 +357,7 @@ pre.diff .ctx{display:block;color:var(--dim)}
 .nxt-c a.go.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media (max-width:900px){.nxt{grid-template-columns:1fr}}
 @media print{
-  .hdr,.panel,.next,.buy,footer,#toast{display:none!important}
+  .hdr,.panel,.next,.buy,.hook,footer,#toast{display:none!important}
   body{background:#fff}
   #results{margin-top:0}
   .block,.kit{break-inside:avoid}
@@ -404,6 +404,13 @@ pre.diff .ctx{display:block;color:var(--dim)}
 .fixprompt p b{color:var(--ink);font-weight:600}
 .fixprompt button{appearance:none;flex:none;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:4px;padding:0 16px;height:38px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;font-weight:600;cursor:pointer}
 .fixprompt button:hover{background:#20272e}
+.hook{margin:0 16px 14px;padding:12px 15px;border:1px solid var(--line);border-radius:5px;background:var(--paper);display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hook p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2);max-width:66ch}
+.hook p b{color:var(--ink);font-weight:600}
+.hook p span[lang]{display:block;margin-top:3px;color:var(--mut)}
+.hook a{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.03em;font-weight:600;color:var(--paper);background:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:9px 13px;white-space:nowrap}
+.hook a:hover{background:#20272e;text-decoration:none}
+@media(max-width:560px){.hook a{white-space:normal;text-align:center;width:100%}}
 
 /* static sections */
 section.doc{padding:46px 0 0}
@@ -501,7 +508,7 @@ footer a{color:var(--mut)}
     <h1>Can an answer engine read, parse and cite this site?</h1>
     <p class="lede">Enter a URL. GEO Check fetches four public files in your browser (the page HTML, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/llms-full.txt</code>) and scores what an assistant actually receives: which crawler agents your rules admit, whether a machine-readable map exists and is structured, which schema types parse, and whether the page contains a passage worth quoting.</p>
     <p class="hint" style="margin-top:12px">Prefer the toolbar to the tab? The same checks ship as a browser add-on — <a href="https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc" target="_blank" rel="noopener">GEOCheck Inspector on Edge Add-ons</a> or <a href="https://addons.mozilla.org/firefox/addon/geocheck-inspector/" target="_blank" rel="noopener">on Firefox Add-ons</a>, free, active-tab only, nothing collected.</p>
-    <p class="ko-bridge">한국어 방문자: 먼저 <a href="/site-checklist/" data-goatcounter-click="geo-check-to-checklist">10개 항목 무료 체크리스트</a>로 직접 확인하거나, <a href="/sample-report/" data-goatcounter-click="geo-check-to-sample">실제 사이트 샘플 진단 리포트</a>를 볼 수 있습니다.</p>
+    <p class="ko-bridge">한국어 방문자: 먼저 <a href="/site-checklist/" data-goatcounter-click="geo-check-to-checklist">10개 항목 무료 체크리스트</a>로 직접 확인하거나, <a href="/sample-report/" data-goatcounter-click="geo-check-to-sample">실제 사이트 샘플 진단 리포트</a>를 볼 수 있습니다. 판정표(A4 1장 PDF)를 이메일로 받으려면 <a href="/sample-report/#rubric" data-goatcounter-click="geo-check-hero-rubric">판정표 PDF 이메일 요청</a>.</p>
   </section>
 
   <section class="panel" id="audit">
@@ -584,6 +591,11 @@ footer a{color:var(--mut)}
       <div class="fixprompt">
         <p><b>Fix list as a prompt.</b> Copies this run's failing and warning checks — with the fix lines and the files generated from this page — for Cursor, Claude or any coding assistant.</p>
         <button type="button" id="copyPrompt" data-goatcounter-click="geo-check-copy-prompt" data-goatcounter-title="Copy Fix Prompt">Copy Fix Prompt (for Cursor / Claude / coding assistant)</button>
+      </div>
+      <div class="hook">
+        <p><b>Question about a finding, or want the checklist as one file?</b> The free 10-point AI search checklist is also a one-page A4 PDF. Ask for it by email on the sample report page — the form takes an email address and a consent tick, and nothing from this audit is sent with it.
+          <span lang="ko">한국어: 무료 10개 항목 판정표 PDF를 이메일로 받으려면 링크를 여세요.</span></p>
+        <a href="/sample-report/#rubric" data-goatcounter-click="geo-check-post-audit-rubric" data-goatcounter-title="Post-audit: 10-point PDF rubric by email">Get the 10-point PDF rubric by email →</a>
       </div>
       <div class="next"><p id="nextLine"></p><a href="#kit">Files for the rest of the list</a></div>
     </div>
