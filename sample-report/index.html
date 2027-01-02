@@ -85,7 +85,7 @@
       "name": "샘플 진단 리포트 — 부산 웹에이전시 홈페이지 10개 항목 점검",
       "description": "무료 체크리스트 10개 항목을 실제 공개 홈페이지(lifed.kr)에 적용한 샘플 진단 리포트. 공개 페이지와 소스만 2026-12-20에 직접 확인했으며 geocheck-ci 자동 검사는 실행하지 않았고 점수는 없습니다.",
       "datePublished": "2026-12-20",
-      "dateModified": "2027-01-01",
+      "dateModified": "2027-01-02",
       "inLanguage": "ko",
       "isPartOf": { "@id": "https://opsstacklab.github.io/#site" },
       "publisher": { "@id": "https://opsstacklab.github.io/#org" }
@@ -213,6 +213,42 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
 .lead-open a{color:var(--ink2);border-bottom:1px solid var(--line);text-decoration:none}
 .lead-note{font-size:12px;color:var(--mut);margin:10px 0 0;line-height:1.65}
 .lead-note a{color:var(--ink2);border-bottom:1px solid var(--line);text-decoration:none}
+
+/* fix-pack: Before/After + platform tabs + copy buttons */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}
+.ba-card{border:1px solid var(--line);border-radius:6px;background:var(--paper);overflow:hidden;min-width:0}
+.ba-h{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:8px 12px;border-bottom:1px solid var(--line2);background:var(--soft)}
+.ba-h b{font-weight:600;letter-spacing:.06em}
+.ba-before .ba-h b{color:var(--amber)}
+.ba-after .ba-h b{color:var(--green)}
+.ba-card pre{margin:0;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--ink2);overflow-x:auto;white-space:pre;-webkit-overflow-scrolling:touch}
+.ba-before pre{color:var(--mut)}
+.ba-cap{font-size:12.5px;color:var(--mut);line-height:1.65;margin:0 0 22px}
+.fp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.fp-tab{appearance:none;display:inline-flex;align-items:baseline;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;line-height:1.25}
+.fp-tab small{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.05em;color:var(--dim);text-transform:uppercase}
+.fp-tab:hover{border-color:var(--dim);color:var(--ink)}
+.fp-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fp-tab[aria-selected="true"] small{color:#c9cfd5}
+.fp-tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fp-panel{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:15px 16px 17px}
+.fp-panel[hidden]{display:none}
+.fp-meta{margin:0 0 12px}
+.fp-meta p{margin:0 0 7px;font-size:13px;color:var(--ink2);line-height:1.68}
+.fp-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;color:var(--ink);background:var(--soft2);border:1px solid var(--line);border-radius:3px;padding:1px 6px;margin-right:6px}
+.fp-note{font-size:12.5px;color:var(--mut);line-height:1.65;margin:0 0 12px;padding-left:10px;border-left:2px solid var(--line)}
+.fp-meta code,.fp-note code{font-family:var(--mono);font-size:11.5px;background:var(--soft2);border:1px solid var(--line2);border-radius:3px;padding:1px 4px;word-break:break-word}
+.snip{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 12px;background:var(--soft)}
+.snip:last-child{margin-bottom:0}
+.snip-h{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 12px;border-bottom:1px solid var(--line2);background:var(--paper)}
+.snip-fn{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--ink);white-space:nowrap}
+.snip-d{font-size:11.5px;color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-btn{appearance:none;flex:none;font:inherit;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.03em;padding:5px 10px;border-radius:4px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.2}
+.copy-btn:hover{border-color:var(--dim)}
+.copy-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.copy-btn.copied{background:var(--green-soft);border-color:#c6e0d3;color:var(--green)}
+.snip pre{margin:0;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.62;color:var(--ink2);overflow-x:auto;white-space:pre;background:var(--soft);-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.ba{grid-template-columns:1fr}.ba-card pre{font-size:11px}.fp-tab{font-size:12.5px;padding:7px 10px}.fp-panel{padding:13px 12px 15px}.snip-d{display:none}.snip pre,.ba-card pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -226,6 +262,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
     <nav class="nav" aria-label="Page sections">
       <a href="#passed">통과 항목</a>
       <a href="#improve">보완 항목</a>
+      <a href="#fix-pack">복붙 코드</a>
       <a href="#scope">확인 범위</a>
       <a href="#rubric">판정표 받기</a>
       <a href="#faq">FAQ</a>
@@ -283,6 +320,292 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
       <li><span class="badge fix">보완</span><span><b>10. 주요 페이지가 최신인가</b><span><code>sitemap.xml</code>에 등록된 19개 URL의 <code>&lt;lastmod&gt;</code>가 모두 2026-10-22로 같았습니다. 페이지를 고칠 때 sitemap의 lastmod도 함께 갱신하면 최신성을 보여 줄 수 있습니다.</span></span></li>
     </ul>
     <p class="note">위 2개 항목은 공개 페이지에서 확인한 내용이며, 실제로 그 정보가 다른 곳에 있다면 이 리포트에는 반영되지 않았습니다. 확인일 이후 사이트가 바뀌었을 수 있습니다.</p>
+    <p class="checklist-link">이 두 항목을 실제로 고칠 때 붙여넣는 코드는 <a href="#fix-pack">플랫폼별 복붙 수정 코드 팩 4종</a>에 정리해 두었습니다.</p>
+  </div>
+</section>
+
+<section class="kind" id="fix-pack">
+  <div class="wrap">
+    <p class="eyebrow">Fix pack · 복붙 수정 코드 4종 (무료 샘플)</p>
+    <h2>보완할 항목은 플랫폼별 복붙 코드로 바로 고칠 수 있나요?</h2>
+    <p class="sec-sub">이 리포트에서 보완 항목으로 나온 것을 실제로 적용할 때 쓰는 코드를 플랫폼 4종으로 나눴습니다. 탭에서 내 사이트를 만든 도구를 고르고, <strong>적용 위치</strong>대로 붙여넣은 뒤 <strong>검증</strong> 한 줄로 확인하면 됩니다. <code>example.com</code>과 회사 이름만 내 것으로 바꿔 씁니다.</p>
+
+    <div class="ba" role="group" aria-label="코드를 붙이기 전과 후에 검색·AI 봇이 읽는 구조 비교">
+      <div class="ba-card ba-before">
+        <div class="ba-h"><b>Before</b><span>붙이기 전 · 봇이 받는 것</span></div>
+        <pre>/robots.txt   없음 (404)
+/llms.txt     없음 (404)
+&lt;head&gt;        &lt;title&gt;회사 소개&lt;/title&gt;
+JSON-LD       없음
+/sitemap.xml  없음 (404)</pre>
+      </div>
+      <div class="ba-card ba-after">
+        <div class="ba-h"><b>After</b><span>붙인 뒤 · 봇이 받는 것</span></div>
+        <pre>/robots.txt   200 · Allow: /
+/llms.txt     200 · 요약 + 링크 5개
+&lt;head&gt;        title·description·og:image
+JSON-LD       Organization·WebSite
+/sitemap.xml  200 · URL 5개</pre>
+      </div>
+    </div>
+    <p class="ba-cap">가상의 5쪽 회사 사이트 하나로 비교한 예시입니다. 왼쪽은 봇이 받을 단서가 제목 하나뿐이라 무엇을 하는 회사인지, 어느 페이지가 답인지 읽을 파일이 없는 상태입니다. 오른쪽은 같은 정보를 robots.txt·llms.txt·JSON-LD·sitemap.xml 네 곳에서 같은 이름과 주소로 읽는 상태입니다. 검색 순위를 보장하는 비교가 아니라 봇이 읽을 구조가 갖춰졌는지만 보여 줍니다.</p>
+
+    <div class="fp-tabs" role="tablist" aria-label="플랫폼별 복붙 수정 코드 팩">
+      <button class="fp-tab" role="tab" id="fp-tab-wp" aria-controls="fp-panel-wp" aria-selected="true" tabindex="0" type="button">워드프레스 <small>WordPress</small></button>
+      <button class="fp-tab" role="tab" id="fp-tab-imweb" aria-controls="fp-panel-imweb" aria-selected="false" tabindex="-1" type="button">아임웹 <small>imweb</small></button>
+      <button class="fp-tab" role="tab" id="fp-tab-cafe24" aria-controls="fp-panel-cafe24" aria-selected="false" tabindex="-1" type="button">카페24 <small>Cafe24</small></button>
+      <button class="fp-tab" role="tab" id="fp-tab-gh" aria-controls="fp-panel-gh" aria-selected="false" tabindex="-1" type="button">GitHub Pages <small>정적 HTML</small></button>
+    </div>
+
+<div class="fp-panel" id="fp-panel-wp" role="tabpanel" aria-labelledby="fp-tab-wp" tabindex="0">
+<div class="fp-meta">
+<p><span class="fp-tag">적용 위치</span><code>robots.txt</code>는 사이트 루트(<code>public_html</code>)에 올리고(요스트 SEO·랭크 매스의 robots.txt 편집 화면에 붙여넣어도 됩니다), JSON-LD는 자식 테마 <code>header.php</code>의 <code>&lt;/head&gt;</code> 바로 앞에 붙입니다.</p>
+<p><span class="fp-tag">검증</span><code>https://내도메인/robots.txt</code>를 직접 열어 <code>GPTBot</code>·<code>Sitemap:</code> 줄을 확인하고, Google Rich Results Test에 페이지 URL을 넣어 <code>Organization</code>·<code>WebSite</code> 오류가 0건인지 봅니다.</p>
+</div>
+<p class="fp-note">요스트 SEO·랭크 매스가 이미 <code>Organization</code> 스키마를 출력하고 있으면 JSON-LD 블록은 넣지 말고 플러그인 스키마 설정만 채웁니다. 같은 <code>@type</code>이 두 번 나오지 않는지 페이지 소스에서 확인하세요.</p>
+<div class="snip"><div class="snip-h"><span class="snip-fn">robots.txt</span><span class="snip-d">사이트 루트에 올리는 파일</span><button class="copy-btn" type="button" data-copy-code="fp-wp-robots" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-wp-robots" aria-label="robots.txt 복사하기">복사하기</button></div><pre id="fp-wp-robots" tabindex="0"># WordPress · 모든 검색엔진과 AI 검색 크롤러 허용
+User-agent: *
+Allow: /
+
+# 검색엔진
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Yeti
+User-agent: Daumoa
+Allow: /
+
+# AI 검색 크롤러
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+# 워드프레스 기본 사이트맵 (SEO 플러그인을 쓰면 그 플러그인의 주소로 바꿉니다)
+Sitemap: https://example.com/wp-sitemap.xml</pre></div>
+<div class="snip"><div class="snip-h"><span class="snip-fn">JSON-LD · Organization + WebSite</span><span class="snip-d">자식 테마 header.php · &lt;/head&gt; 앞</span><button class="copy-btn" type="button" data-copy-code="fp-wp-jsonld" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-wp-jsonld" aria-label="JSON-LD · Organization + WebSite 복사하기">복사하기</button></div><pre id="fp-wp-jsonld" tabindex="0">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#org",
+      "name": "회사 이름",
+      "url": "https://example.com/",
+      "logo": "https://example.com/logo.png",
+      "sameAs": [
+        "https://blog.naver.com/example",
+        "https://www.instagram.com/example"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#site",
+      "name": "사이트 이름",
+      "url": "https://example.com/",
+      "publisher": { "@id": "https://example.com/#org" },
+      "inLanguage": "ko-KR"
+    }
+  ]
+}
+&lt;/script&gt;</pre></div>
+</div>
+
+<div class="fp-panel" id="fp-panel-imweb" role="tabpanel" aria-labelledby="fp-tab-imweb" hidden tabindex="0">
+<div class="fp-meta">
+<p><span class="fp-tag">적용 위치</span>관리자 → 설정 → SEO → 고급 설정 → 공통 코드 삽입 → <code>Header Code</code>에 두 블록을 차례로 붙여넣고 저장합니다. 제목·설명·공유 이미지는 같은 SEO 화면의 기본 설정에서 먼저 채웁니다.</p>
+<p><span class="fp-tag">검증</span>페이지 소스(<code>Ctrl+U</code>)에서 <code>og:image:alt</code>와 <code>application/ld+json</code>을 찾고, Google Rich Results Test에 URL을 넣어 <code>Organization</code>·<code>WebSite</code> 오류가 0건인지 확인합니다.</p>
+</div>
+<p class="fp-note">아임웹은 <code>title</code>·<code>description</code>·<code>canonical</code>·<code>og:title</code>·<code>og:description</code>·<code>og:url</code>·<code>og:image</code>를 자동으로 출력합니다. 같은 값을 아래 블록에 또 넣으면 태그가 두 개씩 생기므로 넣지 않았습니다. 같은 화면에 <code>robots.txt</code>·<code>llms.txt</code> 입력 칸이 있으면 GitHub Pages 탭의 두 파일 내용을 그대로 넣어도 됩니다.</p>
+<div class="snip"><div class="snip-h"><span class="snip-fn"><head> · 커스텀 메타 + Open Graph</span><span class="snip-d">Header Code에 붙여넣기</span><button class="copy-btn" type="button" data-copy-code="fp-imweb-head" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-imweb-head" aria-label="<head> · 커스텀 메타 + Open Graph 복사하기">복사하기</button></div><pre id="fp-imweb-head" tabindex="0">&lt;!-- 아임웹: 관리자 → 설정 → SEO → 고급 설정 → 공통 코드 삽입 → Header Code --&gt;
+&lt;!-- title·description·canonical·og:title·og:description·og:url·og:image 는
+     [설정 → SEO] 기본 설정 값으로 아임웹이 자동으로 넣습니다. 여기서 또 넣지 않습니다. --&gt;
+
+&lt;meta property="og:image:alt" content="회사 이름 — 하는 일 한 줄"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;meta name="twitter:title" content="회사 이름 — 하는 일 한 줄"&gt;
+&lt;meta name="twitter:description" content="누구에게 무엇을 해 주는지 한 문장으로."&gt;
+&lt;link rel="alternate" type="text/plain" href="https://example.com/llms.txt" title="llms.txt"&gt;</pre></div>
+<div class="snip"><div class="snip-h"><span class="snip-fn">JSON-LD · Organization + WebSite</span><span class="snip-d">같은 Header Code에 이어서</span><button class="copy-btn" type="button" data-copy-code="fp-imweb-jsonld" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-imweb-jsonld" aria-label="JSON-LD · Organization + WebSite 복사하기">복사하기</button></div><pre id="fp-imweb-jsonld" tabindex="0">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#org",
+      "name": "회사 이름",
+      "url": "https://example.com/",
+      "logo": "https://example.com/logo.png",
+      "telephone": "+82-2-000-0000",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR",
+        "addressLocality": "서울",
+        "streetAddress": "도로명 주소",
+        "postalCode": "00000"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#site",
+      "name": "사이트 이름",
+      "url": "https://example.com/",
+      "publisher": { "@id": "https://example.com/#org" },
+      "inLanguage": "ko-KR"
+    }
+  ]
+}
+&lt;/script&gt;</pre></div>
+</div>
+
+<div class="fp-panel" id="fp-panel-cafe24" role="tabpanel" aria-labelledby="fp-tab-cafe24" hidden tabindex="0">
+<div class="fp-meta">
+<p><span class="fp-tag">적용 위치</span>관리자 → 쇼핑몰 설정 → 기본 설정 → 쇼핑몰 정보 → 검색엔진 최적화(SEO) → 고급 설정 → 검색 로봇 접근 제어에 아래 <code>robots.txt</code>를 덧붙이고, <code>Organization</code>은 같은 화면 맨 아래 '코드 직접 입력 → Head 영역'에 붙입니다. <code>Product</code>는 상품 상세 페이지 한 곳에만 넣습니다.</p>
+<p><span class="fp-tag">검증</span><code>https://내도메인/robots.txt</code>를 직접 열어 <code>OAI-SearchBot</code>·<code>Allow: /</code>가 보이는지 확인하고, 상품 상세 URL을 Google Rich Results Test에 넣어 <code>Product</code>·<code>Organization</code> 오류가 0건인지 봅니다.</p>
+</div>
+<p class="fp-note">카페24는 관리자·API만 막고 나머지를 허용하는 robots.txt를 기본으로 내보냅니다. 먼저 지금 내용에 <code>Disallow: /</code>가 없는지 보고, 있으면 지운 뒤 덧붙입니다. 아래 그룹의 <code>/admin/</code>·<code>/api/</code>는 기존 robots.txt에 적힌 차단 경로로 맞춥니다. 같은 화면에서 사이트 맵을 '사용함'으로 켜 두면 <code>Sitemap:</code> 줄 주소를 관리자에 표시된 경로로 바꿉니다. <code>Product</code>의 가격·재고는 페이지에 실제로 보이는 값과 같아야 하고, 상품이 많으면 대표 상품 1~2개부터 넣습니다.</p>
+<div class="snip"><div class="snip-h"><span class="snip-fn">robots.txt · AI 검색 크롤러 허용</span><span class="snip-d">검색 로봇 접근 제어에 덧붙이기</span><button class="copy-btn" type="button" data-copy-code="fp-cafe24-robots" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-cafe24-robots" aria-label="robots.txt · AI 검색 크롤러 허용 복사하기">복사하기</button></div><pre id="fp-cafe24-robots" tabindex="0"># 카페24 · 기존 robots.txt 맨 아래에 덧붙입니다.
+# 관리자·API 차단 줄은 지우지 않고, 그 경로를 아래 그룹에도 그대로 적습니다.
+# 사이트 맵 줄이 이미 있으면 아래 Sitemap 줄은 빼세요.
+
+# AI 검색 크롤러 — 관리자·API 경로만 빼고 허용
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+# 학습 수집(GPTBot)까지 허용할 때만 둡니다. 막으려면 아래 네 줄을 뺍니다.
+User-agent: GPTBot
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml</pre></div>
+<div class="snip"><div class="snip-h"><span class="snip-fn">JSON-LD · Organization</span><span class="snip-d">코드 직접 입력 → Head 영역 (전 페이지)</span><button class="copy-btn" type="button" data-copy-code="fp-cafe24-org" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-cafe24-org" aria-label="JSON-LD · Organization 복사하기">복사하기</button></div><pre id="fp-cafe24-org" tabindex="0">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#org",
+  "name": "쇼핑몰 이름",
+  "url": "https://example.com/",
+  "logo": "https://example.com/logo.png",
+  "telephone": "+82-2-000-0000",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KR",
+    "addressLocality": "서울",
+    "streetAddress": "도로명 주소",
+    "postalCode": "00000"
+  },
+  "sameAs": [
+    "https://blog.naver.com/example",
+    "https://www.instagram.com/example"
+  ]
+}
+&lt;/script&gt;</pre></div>
+<div class="snip"><div class="snip-h"><span class="snip-fn">JSON-LD · Product</span><span class="snip-d">상품 상세 페이지 1곳에만</span><button class="copy-btn" type="button" data-copy-code="fp-cafe24-product" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-cafe24-product" aria-label="JSON-LD · Product 복사하기">복사하기</button></div><pre id="fp-cafe24-product" tabindex="0">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "상품 이름",
+  "url": "https://example.com/product/detail.html?product_no=1",
+  "image": [
+    "https://example.com/web/product/big/202701/example.jpg"
+  ],
+  "description": "상품 상세 페이지 첫 문단과 같은 설명으로 바꿉니다.",
+  "sku": "P0000001",
+  "brand": { "@type": "Brand", "name": "브랜드 이름" },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/product/detail.html?product_no=1",
+    "priceCurrency": "KRW",
+    "price": "29000",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+&lt;/script&gt;</pre></div>
+</div>
+
+<div class="fp-panel" id="fp-panel-gh" role="tabpanel" aria-labelledby="fp-tab-gh" hidden tabindex="0">
+<div class="fp-meta">
+<p><span class="fp-tag">적용 위치</span>저장소 루트에 <code>llms.txt</code>·<code>robots.txt</code>·<code>sitemap.xml</code> 세 파일을 그대로 두고 커밋합니다. 주소(<code>example.com</code>)와 페이지 목록만 내 것으로 바꾸면 GitHub Pages·Netlify·Cloudflare Pages 어디서든 같은 경로로 열립니다.</p>
+<p><span class="fp-tag">검증</span>배포 뒤 <code>https://내도메인/llms.txt</code>·<code>/robots.txt</code>·<code>/sitemap.xml</code>을 직접 열어 200과 내용을 확인하고, Google Search Console의 Sitemaps에 <code>/sitemap.xml</code>을 제출합니다. JSON-LD를 넣었다면 Rich Results Test로 오류 0건인지 봅니다.</p>
+</div>
+<p class="fp-note"><code>llms.txt</code>는 선택 항목이지만, 요약 한 줄과 핵심 페이지 링크만 넣어도 에이전트가 어느 페이지를 읽어야 하는지 바로 알 수 있습니다. <code>robots.txt</code>·<code>sitemap.xml</code>·JSON-LD가 먼저이고 <code>llms.txt</code>는 여유가 있을 때 추가하면 됩니다.</p>
+<div class="snip"><div class="snip-h"><span class="snip-fn">llms.txt</span><span class="snip-d">사이트 요약 + 핵심 페이지 링크 (예시 문장은 내 소개로 교체)</span><button class="copy-btn" type="button" data-copy-code="fp-gh-llms" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-gh-llms" aria-label="llms.txt 복사하기">복사하기</button></div><pre id="fp-gh-llms" tabindex="0"># 예시 회사
+
+&gt; 서울에서 법인 세무 기장과 결산을 맡는 5인 회계 사무소입니다. 창업 1년 차 법인의 부가세·법인세 신고를 담당합니다.
+
+## 주요 페이지
+- [서비스 안내](https://example.com/services/): 기장·결산·신고 대행 범위와 맡기는 순서
+- [요금](https://example.com/pricing/): 월 기장료와 결산 수수료 표
+- [회사 소개](https://example.com/about/): 대표와 사무소 위치, 사업자 정보
+- [문의](https://example.com/contact/): 전화·이메일·상담 신청
+
+## 자주 묻는 질문
+- [기장료는 얼마인가요?](https://example.com/faq/#fee): 월 매출 5천만 원 이하 법인 기준 월 15만 원부터입니다.
+- [전화 상담 없이 맡길 수 있나요?](https://example.com/faq/#online): 서류를 온라인으로 보내면 대면 없이 진행합니다.
+
+## 선택
+- [전체 문서](https://example.com/llms-full.txt): 페이지 본문을 이어 붙인 긴 버전</pre></div>
+<div class="snip"><div class="snip-h"><span class="snip-fn">robots.txt</span><span class="snip-d">사이트 루트</span><button class="copy-btn" type="button" data-copy-code="fp-gh-robots" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-gh-robots" aria-label="robots.txt 복사하기">복사하기</button></div><pre id="fp-gh-robots" tabindex="0"># 모든 검색엔진 + AI 검색 크롤러 허용
+User-agent: *
+Allow: /
+
+# AI 검색 크롤러
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml</pre></div>
+<div class="snip"><div class="snip-h"><span class="snip-fn">sitemap.xml</span><span class="snip-d">주요 URL + lastmod</span><button class="copy-btn" type="button" data-copy-code="fp-gh-sitemap" data-label="복사하기" data-goatcounter-click="sample-report-fixpack-copy-gh-sitemap" aria-label="sitemap.xml 복사하기">복사하기</button></div><pre id="fp-gh-sitemap" tabindex="0">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/&lt;/loc&gt;
+    &lt;lastmod&gt;2027-01-02&lt;/lastmod&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/services/&lt;/loc&gt;
+    &lt;lastmod&gt;2027-01-02&lt;/lastmod&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/pricing/&lt;/loc&gt;
+    &lt;lastmod&gt;2027-01-02&lt;/lastmod&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/about/&lt;/loc&gt;
+    &lt;lastmod&gt;2027-01-02&lt;/lastmod&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/contact/&lt;/loc&gt;
+    &lt;lastmod&gt;2027-01-02&lt;/lastmod&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</pre></div>
+</div>
   </div>
 </section>
 
@@ -384,5 +707,60 @@ footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:38px;font
     <span><a href="/">OpsStack Lab</a> · <a href="/site-checklist/">Site Checklist</a> · <a href="/geo-check/">GEO Check</a> · <a href="/geocheck-ci/">geocheck-ci</a> · <a href="/freelancer-tax-calculator/">Freelancer Tax Calculator</a> · <a href="/opsstack-guide/">OpsStack Guide</a> · <a href="https://ctee.kr/place/officetricks/store">오피스 치트키 (KR)</a> · <a href="/sample-report/llms.txt">llms.txt</a> · <a href="/opsstack-guide/contact.html">문의 · Contact</a></span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".fp-tab"));
+  var panels=Array.prototype.slice.call(document.querySelectorAll(".fp-panel"));
+  function select(tab){
+    tabs.forEach(function(t){
+      var on=(t===tab);
+      t.setAttribute("aria-selected", on?"true":"false");
+      t.tabIndex=on?0:-1;
+      var p=document.getElementById(t.getAttribute("aria-controls"));
+      if(p){ if(on){ p.removeAttribute("hidden"); } else { p.setAttribute("hidden",""); } }
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click", function(){ select(t); });
+    t.addEventListener("keydown", function(e){
+      var n=null, k=e.key;
+      if(k==="ArrowRight") n=tabs[(i+1)%tabs.length];
+      else if(k==="ArrowLeft") n=tabs[(i-1+tabs.length)%tabs.length];
+      else if(k==="Home") n=tabs[0];
+      else if(k==="End") n=tabs[tabs.length-1];
+      if(n){ e.preventDefault(); select(n); n.focus(); }
+    });
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function copyText(text, done){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-copy-code]")).forEach(function(btn){
+    var timer=null;
+    btn.addEventListener("click", function(){
+      var el=document.getElementById(btn.getAttribute("data-copy-code"));
+      if(!el) return;
+      var text=el.textContent.replace(/^\n+/, "").replace(/\s+$/, "");
+      copyText(text, function(ok){
+        var label=btn.getAttribute("data-label")||"복사하기";
+        btn.textContent=ok?"복사됨 ✓":"복사 실패 — 직접 선택";
+        if(ok){ btn.classList.add("copied"); } else { btn.classList.remove("copied"); }
+        clearTimeout(timer);
+        timer=setTimeout(function(){ btn.textContent=label; btn.classList.remove("copied"); }, 1800);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

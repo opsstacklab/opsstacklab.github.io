@@ -24,6 +24,15 @@
 - `/llms.txt`는 응답하지 않았으나 체크리스트의 선택 항목입니다.
 - 나머지 항목은 이번 샘플에서 별도 판정하지 않았습니다. 확인일 이후 사이트가 바뀌었을 수 있습니다.
 
+## 무료 복붙 수정 코드 팩 4종 (플랫폼별)
+- URL: https://opsstacklab.github.io/sample-report/#fix-pack
+- 워드프레스: robots.txt(AI 검색 크롤러 허용) + Organization·WebSite JSON-LD
+- 아임웹: Header Code용 메타·Open Graph 보조 태그 + Organization·WebSite JSON-LD
+- 카페24: 검색 로봇 접근 제어용 robots.txt 블록 + Organization·Product JSON-LD
+- GitHub Pages·정적 HTML: llms.txt 템플릿 + robots.txt + sitemap.xml 최소 스니펫
+- 각 팩에 적용 위치 1줄과 검증 방법 1줄(robots.txt 직접 열기, Google Rich Results Test) 포함. 코드 블록은 복사하기 버튼으로 원문 그대로 복사됩니다.
+- Before → After: 코드를 붙이기 전과 후에 검색·AI 봇이 받는 구조 비교 예시 1개.
+
 ## 관련 링크
 - 무료 체크리스트(10개 항목): https://opsstacklab.github.io/site-checklist/
 - GEO Check 무료 자동 진단: https://opsstacklab.github.io/geo-check/

@@ -79,6 +79,7 @@
 - 요약: 무료 체크리스트 10개 항목을 실제 공개 홈페이지(lifed.kr)에 적용한 예시 리포트. 2026-12-20에 공개 페이지와 소스만 직접 확인했으며 geocheck-ci 자동 검사는 실행하지 않았고 점수는 없습니다. 통과 4개(robots 허용·sitemap 19 URL·JSON-LD 10유형·소제목 답변), 보완 2개(사업자 정보 없음·sitemap lastmod 전부 2026-10-22).
 - [샘플 진단 리포트](https://opsstacklab.github.io/sample-report/)
 - [에이전트 요약](https://opsstacklab.github.io/sample-report/llms.txt)
+- [복붙 수정 코드 팩 4종(무료)](https://opsstacklab.github.io/sample-report/#fix-pack): 워드프레스·아임웹·카페24·GitHub Pages(정적 HTML)별 robots.txt·JSON-LD·llms.txt·sitemap.xml 스니펫, 적용 위치·검증법 1줄씩, Before → After 비교
 - 인용 표기: "샘플 진단 리포트 (OpsStack Lab), 2026-12-20 확인"
 
 ## 이 도메인의 규칙
