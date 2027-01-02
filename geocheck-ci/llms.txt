@@ -6,22 +6,25 @@ The tool is free and MIT licensed. Pro adds baseline diffing, competitor gap tab
 
 ## Product
 - [geocheck-ci landing page](https://opsstacklab.github.io/geocheck-ci/): what the audit measures, the five weighted areas, install and pricing
-- [Pricing](https://opsstacklab.github.io/geocheck-ci/#pricing): free CLI and action, Pro at $19/month, Team at $49/month
+- [Pricing](https://opsstacklab.github.io/geocheck-ci/#pricing): free CLI and action, Pro at $19/month, Team at $29/month
 - [Workflow builder](https://opsstacklab.github.io/geocheck-ci/#install): set the URL and the gate, get the generated `.github/workflows/geo.yml`, with real console, Markdown and SARIF output samples
 - [FAQ](https://opsstacklab.github.io/geocheck-ci/#faq): how it differs from Lighthouse, JavaScript rendering, request count, PR gating
 - [Browser add-on](https://addons.mozilla.org/firefox/addon/geocheck-inspector/): the same checks on the tab you are on, free, same build on Edge Add-ons (https://microsoftedge.microsoft.com/addons/detail/dobpeefdbbplifoljicmmmpglhnlimgc) and Firefox Add-ons
 - [Agent skill on Agensi (free)](https://www.agensi.io/r/OPSSTACKLAB?to=/skills/search-readiness-audit-for-small-sites): the same audit as an installable agent skill; affiliate link
 - [GEO Check — free browser audit](https://opsstacklab.github.io/geo-check/): the same class of checks run in one tab, no install
-- [GEO Fix Kit ($29 solo / $49 team)](https://whdgus7.gumroad.com/l/geo-fix-kit): site-wide llms.txt, robots and JSON-LD files generated offline
+- [GEO Fix Kit ($19 solo / $39 team)](https://whdgus7.gumroad.com/l/geo-fix-kit): site-wide llms.txt, robots and JSON-LD files generated offline
 
 ## Documentation
 - [Check reference](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/checks.md): every check id, its points, and the pass condition
 - [GitHub Actions guide](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/github-actions.md): gate, baseline diff, matrix, scheduled runs
+- [Weekly report template](https://github.com/whdgus1021-png/geocheck-ci/blob/main/examples/weekly-report.yml): scheduled weekly audit that appends date, URL, score, grade and top gaps to reports/history.csv and the job summary
+- [Regression gate workflow](https://github.com/whdgus1021-png/geocheck-ci/blob/main/examples/workflow-compare.yml): baseline JSON preservation plus the Pro compare gate
+- [Pro & Team quickstart](https://github.com/whdgus1021-png/geocheck-ci#pro--team-quickstart): install geocheck_pro and run compare, competitors, fixpack, sites, html, badge
 - [FAQ (long form)](https://github.com/whdgus1021-png/geocheck-ci/blob/main/docs/faq.md)
 - [Changelog](https://github.com/whdgus1021-png/geocheck-ci/blob/main/CHANGELOG.md)
 
 ## Source
-- [Repository](https://github.com/whdgus1021-png/geocheck-ci): Python package, composite action, 70 offline tests
+- [Repository](https://github.com/whdgus1021-png/geocheck-ci): Python package, composite action, 73 offline tests
 - [GitHub Marketplace](https://github.com/marketplace/actions/geocheck-ci): the Action's listing on GitHub Marketplace (free, MIT)
 - [Releases](https://github.com/whdgus1021-png/geocheck-ci/releases): single-file `geocheck-ci.pyz` for machines without pip
 - [Pro add-ons](https://whdgus7.gumroad.com/l/geocheck-ci-pro): compare, competitors, fixpack, html, badge, sites

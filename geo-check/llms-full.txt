@@ -87,7 +87,7 @@ llms.txt / llms-full.txt generator, a JSON-LD builder for five schema types with
 validation, verify.py for a post-deploy check and deploy-hook exit code (it reads rules/rules.json,
 or a --rules path, and prints the rules version on every run), a merge-safe robots.txt
 allow block, five finished JSON-LD files, a six-stage deploy checklist with rollback, a 30-day
-plan, an audit sheet, rules/rules.json and START-HERE — 16 files in Solo ($29). Team ($49) adds a white-label,
+plan, an audit sheet, rules/rules.json and START-HERE — 16 files in Solo ($19). Team ($39) adds a white-label,
 print-ready client report (Before/After comparison against a previous audit .md, custom footer,
 studio defaults saved in the browser), a 17-signal competitive worksheet and a multi-site tracker (one row
 per site per run) — 19 files. Self-serve; no consulting, call or custom work.
